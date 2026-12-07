@@ -30,8 +30,15 @@ export default function Videos() {
       <div className="videos-inner">
         <div className="videos-header">
           <div>
-            <h2 id="videos-heading">Latest <em>Videos</em></h2>
-            <p className="videos-intro">Project demos and walkthroughs from my YouTube channel.</p>
+            <span className="mb-3 block text-[0.7rem] font-semibold tracking-wider text-[#EFA83C] sm:mb-4 sm:text-sm">
+              Tutorials &amp; Builds
+            </span>
+            <h2 id="videos-heading" className="mb-3 font-serif text-2xl font-bold italic leading-tight text-[#1E1E1E] sm:mb-4 sm:text-3xl md:text-4xl lg:text-5xl">
+              Latest <span className="text-[#EFA83C]">Videos</span>
+            </h2>
+            <p className="text-[0.7rem] leading-relaxed text-gray-500 sm:text-[0.82rem]">
+              Project demos and walkthroughs from my YouTube channel.
+            </p>
           </div>
 
           <a

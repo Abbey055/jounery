@@ -5,12 +5,17 @@ export default function CodinexExperience() {
       aria-labelledby="professional-experience-heading"
       className="mt-10 scroll-mt-24 sm:mt-14 md:mt-16"
     >
-      <h3
-        id="professional-experience-heading"
-        className="mb-5 text-center font-serif text-2xl font-bold italic text-[#1E1E1E] sm:text-3xl md:mb-7 md:text-left"
-      >
-        Professional Experience
-      </h3>
+      <div className="mb-5 md:mb-7">
+        <span className="mb-3 block text-[0.7rem] font-semibold tracking-wider text-[#EFA83C] sm:mb-4 sm:text-sm">
+          Work History
+        </span>
+        <h3
+          id="professional-experience-heading"
+          className="font-serif text-2xl font-bold italic leading-tight text-[#1E1E1E] sm:text-3xl md:text-4xl lg:text-5xl"
+        >
+          Professional <span className="text-[#EFA83C]">Experience</span>
+        </h3>
+      </div>
 
       <div className="grid gap-y-4 md:grid-cols-[30%_minmax(0,1fr)]">
         <div className="flex items-center justify-center">
