@@ -1,0 +1,128 @@
+.availability-section {
+  padding: clamp(2.75rem, 6vw, 5rem) clamp(1rem, 4vw, 2rem);
+  scroll-margin-top: 5rem;
+}
+
+.availability-banner {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  max-width: 72rem;
+  margin-inline: auto;
+  padding: clamp(1.6rem, 5vw, 3.75rem);
+  overflow: hidden;
+  border-radius: clamp(1rem, 2.5vw, 1.75rem);
+  background: #1f3b2c;
+  background-image: linear-gradient(115deg, #142b20, #1f3b2c 58%, #294a37);
+}
+
+.availability-banner::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  right: 0;
+  width: min(28rem, 100%);
+  aspect-ratio: 1;
+  transform: translateY(-50%);
+  background-image: repeating-radial-gradient(circle at right center, transparent 0 28px, rgba(251, 232, 198, .15) 28px 29px);
+  mask-image: radial-gradient(circle at right center, #000 18%, transparent 72%);
+  pointer-events: none;
+}
+
+.availability-copy {
+  min-width: 0;
+}
+
+.availability-section .availability-banner .availability-status {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  margin: 0 0 1rem;
+  color: #fbe8c6;
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.availability-status-dot {
+  flex: 0 0 .5rem;
+  height: .5rem;
+  border-radius: 50%;
+  background: #81e5a2;
+  box-shadow: 0 0 0 4px rgba(129, 229, 162, .14);
+}
+
+.availability-banner h2 {
+  margin: 0;
+  max-width: 22ch;
+  color: #fff;
+  font-size: clamp(1.95rem, 5vw, 3.6rem);
+  font-weight: 700;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+.availability-banner h2 em {
+  color: #f7cb83;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: inherit;
+}
+
+.availability-section .availability-banner .availability-description {
+  max-width: 55ch;
+  margin: .9rem 0 0;
+  color: #e4eae3;
+  font-size: clamp(.875rem, 1.6vw, 1rem);
+  line-height: 1.65;
+}
+
+.availability-section .availability-banner .availability-action {
+  display: inline-flex;
+  min-height: 52px;
+  align-items: center;
+  justify-content: center;
+  gap: .8rem;
+  width: fit-content;
+  max-width: 100%;
+  padding: .7rem 1.2rem;
+  border-radius: .75rem;
+  background: #f7cb83;
+  color: #142b20;
+  font-size: .9rem;
+  font-weight: 700;
+  line-height: 1.35;
+  text-decoration: none;
+}
+
+.availability-action svg {
+  flex-shrink: 0;
+}
+
+.availability-section .availability-banner .availability-action:hover {
+  transform: none;
+  background: #ffe4b7;
+}
+
+.availability-section .availability-banner .availability-action:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+}
+
+@media (min-width: 900px) {
+  .availability-banner {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+}
+
+@media (max-width: 479px) {
+  .availability-section .availability-banner .availability-action { width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .availability-section .availability-banner .availability-action { transition: none; }
+}
