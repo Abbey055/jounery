@@ -1,6 +1,6 @@
 // src/App.jsx
 import './App.css';
-import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, useLocation, useNavigationType } from 'react-router-dom';
 import { useEffect } from 'react';
 import Home from './components/Home';
 import ProjectDetail from './components/ProjectDetail';
@@ -20,23 +20,27 @@ import SkillDetail from './components/SkillDetail';
 
 function ScrollReveal() {
   const location = useLocation();
+  const navigationType = useNavigationType();
 
   useEffect(() => {
-    if (!location.hash) return undefined;
+    if (!location.hash) {
+      if (navigationType !== 'POP') window.scrollTo({ top: 0, behavior: 'instant' });
+      return undefined;
+    }
     const targetId = decodeURIComponent(location.hash.slice(1));
     let frame;
     let attempts = 0;
     const scrollToTarget = () => {
       const target = document.getElementById(targetId);
-      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (target) target.scrollIntoView({ behavior: 'auto', block: 'start' });
       else if (attempts < 120) { attempts += 1; frame = window.requestAnimationFrame(scrollToTarget); }
     };
     frame = window.requestAnimationFrame(scrollToTarget);
     return () => window.cancelAnimationFrame(frame);
-  }, [location.pathname, location.hash]);
+  }, [location.key, location.hash, navigationType]);
 
   useEffect(() => {
-    const sections = document.querySelectorAll('main section, main > div, main article');
+    const sections = document.querySelectorAll('main section:not(.portfolio-hero), main > div, main article');
     const main = document.querySelector('main');
 
     if (main) {
