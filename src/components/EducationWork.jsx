@@ -1,7 +1,7 @@
 // src/components/EducationWork.jsx
 import React from 'react';
 
-export default function EducationWork() {
+export default function EducationWork({ children }) {
   const education = [
     {
       year: '2023 - 2026',
@@ -103,6 +103,8 @@ export default function EducationWork() {
           </div>
 
         </div>
+
+        {children}
       </div>
     </div>
   );

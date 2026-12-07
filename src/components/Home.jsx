@@ -3,6 +3,7 @@ import Services from './Services';
 import Skills from './Skills';
 import Projects from './Projects';
 import EducationWork from './EducationWork';
+import CodinexExperience from './CodinexExperience';
 import Contact from './Contact';
 import FAQ from './FAQ';
 import Testimonials from './Testimonials';
@@ -164,7 +165,9 @@ export default function Home() {
       <Skills />
       <Projects />
       <Videos />
-      <EducationWork />
+      <EducationWork>
+        <CodinexExperience />
+      </EducationWork>
       <Testimonials />
       <Availability />
       <Contact />
