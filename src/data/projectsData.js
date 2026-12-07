@@ -198,7 +198,8 @@ export const projectsData = [
   {
     id: 8,
     title: 'MedAxis',
-    image: '/images/my-avatar.png',
+    image: '/images/medaxis-mark.png',
+    imageClassName: 'bg-[#003B46] p-5 sm:p-8',
     category: 'System Development',
     tech: ['Healthcare', 'Web Platform', 'Responsive Design'],
     description: 'A healthcare-focused digital platform built to make medical services and information easier to access.',

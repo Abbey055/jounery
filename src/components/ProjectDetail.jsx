@@ -23,7 +23,7 @@ export default function ProjectDetail() {
               <h1 className="mt-2 font-serif text-3xl font-bold sm:text-5xl">{project.title}</h1>
               <p className="mt-3 text-gray-600">{project.description}</p>
             </header>
-            <img src={project.image} alt="" className="max-h-80 w-full rounded-xl bg-[#F4F3EE] object-contain" />
+            <img src={project.image} alt="" className={'max-h-80 w-full rounded-xl object-contain ' + (project.imageClassName || 'bg-[#F4F3EE]')} />
             <section className="space-y-2">
               <h2 className="text-xl font-bold">Overview</h2>
               <p>{project.overview}</p>

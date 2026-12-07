@@ -15,6 +15,27 @@ export default function Projects() {
 
   const projects = [
     {
+      id: 8,
+      title: 'MedAxis',
+      image: '/images/medaxis-mark.png',
+      imageClassName: 'bg-[#003B46] object-contain p-2',
+      tags: ['Healthcare', 'Web Platform', 'Responsive Design'],
+      extraTags: 2,
+      category: 'systems',
+      year: '2026',
+      link: 'https://medaxis-six.vercel.app/'
+    },
+    {
+      id: 7,
+      title: 'Joley Homes',
+      image: 'https://www.joleyhomes.com/joleyhomes-logo.png',
+      tags: ['React', 'Hospitality', 'Responsive Design'],
+      extraTags: 2,
+      category: 'web',
+      year: '2026',
+      link: 'https://www.joleyhomes.com/'
+    },
+    {
       id: 1,
       title: 'DevFollow 2026',
       image: '/images/devfollow.png',
@@ -74,26 +95,6 @@ export default function Projects() {
       year: '2026',
       link: 'https://mak-school-of-education-elections.vercel.app/'
     },
-    {
-      id: 7,
-      title: 'Joley Homes',
-      image: 'https://www.joleyhomes.com/joleyhomes-logo.png',
-      tags: ['React', 'Hospitality', 'Responsive Design'],
-      extraTags: 2,
-      category: 'web',
-      year: '2026',
-      link: 'https://www.joleyhomes.com/'
-    },
-    {
-      id: 8,
-      title: 'MedAxis',
-      image: '/images/my-avatar.png',
-      tags: ['Healthcare', 'Web Platform', 'Responsive Design'],
-      extraTags: 2,
-      category: 'systems',
-      year: '2026',
-      link: 'https://medaxis-six.vercel.app/'
-    }
   ];
 
   const filteredProjects = activeFilter === 'all'
@@ -152,7 +153,7 @@ export default function Projects() {
                   <img 
                     src={project.image} 
                     alt={project.title}
-                    className="w-full h-full object-cover"
+                    className={'w-full h-full ' + (project.imageClassName || 'object-cover')}
                     onError={(e) => {
                       e.target.src = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200"%3E%3Crect fill="%23f0f0f0" width="200" height="200"/%3E%3Ctext x="100" y="100" font-family="Arial" font-size="14" fill="%23999" text-anchor="middle"%3ENo Image%3C/text%3E%3C/svg%3E';
                     }}
