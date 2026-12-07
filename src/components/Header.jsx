@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import './Header.css';
 import Icon from './Icon';
+import headerPortrait from '../assets/images/abbey-header-portrait.webp';
 
 const navLinks = [
   { name: 'Home', path: '/' },
@@ -36,7 +37,9 @@ export default function Header() {
 
   return <>
       <header className={`main-header ${isMenuOpen ? 'main-header--menu-open' : ''}`}>
-      <Link to="/" className="site-mark" aria-label="Home"><span className="site-mark__monogram">A</span></Link>
+      <Link to="/" className="site-mark" aria-label="Home">
+        <img className="site-mark__portrait" src={headerPortrait} alt="" width="300" height="300" />
+      </Link>
       <nav className="desktop-nav" aria-label="Primary navigation">
         {navLinks.map((link) => <Link key={link.path} to={link.path} className="desktop-nav__link" aria-current={isActive(link.path) ? 'page' : undefined} onClick={(event) => handleNavClick(event, link)}>{link.name}</Link>)}
       </nav>
