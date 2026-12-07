@@ -6,7 +6,6 @@ import civicwatchImage from '../assets/images/civicwatch-app.png';
 import pythonImage from '../assets/images/control.png';
 import zalseefImage from '../assets/images/zalseef.jpg';
 import schoolImage from '../assets/images/connectjaya-feature-image-8.jpg';
-import evotingImage from '../assets/images/evoting.jpg';
 
 export const projectsData = [
   {
@@ -152,7 +151,7 @@ export const projectsData = [
   {
     id: 6,
     title: 'E-Voting System 2026',
-    image: evotingImage,
+    image: '/images/mesa.jpg',
     category: 'System Development',
     tech: ['PHP', 'MySQL', 'JavaScript', 'Security', 'API Development', 'Bootstrap', 'jQuery'],
     description: 'Secure electronic voting system for Makerere University Education Students Association (MESA) 2026 elections.',
@@ -177,6 +176,42 @@ export const projectsData = [
     year: '2026',
     status: 'Live',
     link: 'https://mak-school-of-education-elections.vercel.app/'
+  },
+  {
+    id: 7,
+    title: 'Joley Homes',
+    image: 'https://www.joleyhomes.com/joleyhomes-logo.png',
+    category: 'Web Development',
+    tech: ['React', 'Responsive Design', 'Hospitality'],
+    description: 'A calm, fully furnished one-bedroom stay in Kyanja, Kampala.',
+    overview: 'Joley Homes is a hospitality website for a furnished one-bedroom stay in Kyanja, Kampala, designed to present the space and make it easy for guests to learn more and get in touch.',
+    features: ['Property presentation', 'Responsive browsing experience', 'Guest-focused information', 'Contact and booking enquiries'],
+    technologies: 'React, responsive design, modern CSS, and web deployment.',
+    role: 'Designed and developed the website experience for Joley Homes.',
+    demo: 'https://www.joleyhomes.com/',
+    github: '#',
+    download: '#',
+    year: '2026',
+    status: 'Live',
+    link: 'https://www.joleyhomes.com/'
+  },
+  {
+    id: 8,
+    title: 'MedAxis',
+    image: '/images/my-avatar.png',
+    category: 'System Development',
+    tech: ['Healthcare', 'Web Platform', 'Responsive Design'],
+    description: 'A healthcare-focused digital platform built to make medical services and information easier to access.',
+    overview: 'MedAxis is a healthcare web project focused on presenting a clear, accessible digital experience for medical services and information.',
+    features: ['Healthcare-focused user experience', 'Responsive web interface', 'Clear service information', 'Accessible navigation'],
+    technologies: 'Modern web technologies, responsive design, and web deployment.',
+    role: 'Designed and developed the MedAxis web experience.',
+    demo: 'https://medaxis-six.vercel.app/',
+    github: '#',
+    download: '#',
+    year: '2026',
+    status: 'Live',
+    link: 'https://medaxis-six.vercel.app/'
   }
 ];
 

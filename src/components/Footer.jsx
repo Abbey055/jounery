@@ -188,9 +188,9 @@ export default function Footer() {
           
           {/* Legal Links - Right */}
           <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 md:gap-4 order-1 md:order-2">
-            <a href="#" className="text-gray-400 text-[0.6rem] sm:text-[0.65rem] md:text-[0.75rem] hover:text-[#EFA83C] transition">User Terms &amp; Conditions</a>
+            <span className="text-gray-400 text-[0.6rem] sm:text-[0.65rem] md:text-[0.75rem]">User Terms &amp; Conditions</span>
             <span className="text-gray-600 text-[0.5rem] sm:text-xs">|</span>
-            <a href="#" className="text-gray-400 text-[0.6rem] sm:text-[0.65rem] md:text-[0.75rem] hover:text-[#EFA83C] transition">Privacy Policy</a>
+            <span className="text-gray-400 text-[0.6rem] sm:text-[0.65rem] md:text-[0.75rem]">Privacy Policy</span>
           </div>
         </div>
       </div>

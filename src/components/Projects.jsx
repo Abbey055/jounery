@@ -1,10 +1,9 @@
 // src/components/Projects.jsx
-import { useState, useRef } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 
 export default function Projects() {
   const [activeFilter, setActiveFilter] = useState('all');
-  const scrollRef = useRef(null);
 
   const filters = [
     { id: 'all', label: 'All Projects' },
@@ -74,24 +73,32 @@ export default function Projects() {
       category: 'systems',
       year: '2026',
       link: 'https://mak-school-of-education-elections.vercel.app/'
+    },
+    {
+      id: 7,
+      title: 'Joley Homes',
+      image: 'https://www.joleyhomes.com/joleyhomes-logo.png',
+      tags: ['React', 'Hospitality', 'Responsive Design'],
+      extraTags: 2,
+      category: 'web',
+      year: '2026',
+      link: 'https://www.joleyhomes.com/'
+    },
+    {
+      id: 8,
+      title: 'MedAxis',
+      image: '/images/my-avatar.png',
+      tags: ['Healthcare', 'Web Platform', 'Responsive Design'],
+      extraTags: 2,
+      category: 'systems',
+      year: '2026',
+      link: 'https://medaxis-six.vercel.app/'
     }
   ];
 
   const filteredProjects = activeFilter === 'all'
     ? projects
     : projects.filter(p => p.category === activeFilter);
-
-  const scrollLeft = () => {
-    if (scrollRef.current) {
-      scrollRef.current.scrollBy({ left: -280, behavior: 'smooth' });
-    }
-  };
-
-  const scrollRight = () => {
-    if (scrollRef.current) {
-      scrollRef.current.scrollBy({ left: 280, behavior: 'smooth' });
-    }
-  };
 
   return (
     <section className="w-full bg-[#FAF9F4] py-12 sm:py-16 md:py-20 px-4 sm:px-6 md:px-12" id="projects">
@@ -132,7 +139,6 @@ export default function Projects() {
         {/* Projects - Circular Design with Hover Website Icon */}
         <div className="relative">
           <div 
-            ref={scrollRef}
             className="flex gap-6 sm:gap-8 md:gap-10 overflow-x-auto scrollbar-hide pb-4 px-2"
             style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
           >

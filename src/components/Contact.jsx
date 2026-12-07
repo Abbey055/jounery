@@ -81,7 +81,7 @@ export default function Contact() {
 
         // Redirect to thank you page
         setTimeout(() => {
-          window.location.href = `/thank-you.html?email=${encodeURIComponent(formData.email)}&name=${encodeURIComponent(formData.name)}`;
+          window.location.href = `/thank-you.html`;
         }, 1500);
       } else {
         throw new Error(responseText || 'Failed to send email');
@@ -159,10 +159,10 @@ export default function Contact() {
               <a href="https://musumba.hashnode.dev/" target="_blank" rel="noopener noreferrer">
                 <i className="fa-brands fa-hashnode"></i>
               </a>
-              <a href="#" target="_blank" rel="noopener noreferrer">
+              <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">
                 <i className="fa-brands fa-linkedin-in"></i>
               </a>
-              <a href="#" target="_blank" rel="noopener noreferrer">
+              <a href="https://x.com/" target="_blank" rel="noopener noreferrer">
                 <i className="fa-brands fa-x-twitter"></i>
               </a>
             </div>

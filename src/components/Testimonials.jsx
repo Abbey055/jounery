@@ -1,9 +1,8 @@
 // src/components/Testimonials.jsx - Without Avatar Images
-import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import React from 'react';
 
 export default function Testimonials() {
-  const [currentIndex, setCurrentIndex] = useState(0);
+  const currentIndex = 0;
 
   const testimonials = [
     {
@@ -36,14 +35,6 @@ export default function Testimonials() {
   ];
 
   const trustedOrganizations = ['Zalseef Estates', 'Kabambaija Bright Heart School', 'MESA', 'Community Projects'];
-
-  const nextSlide = () => {
-    setCurrentIndex((prev) => (prev + 1) % testimonials.length);
-  };
-
-  const prevSlide = () => {
-    setCurrentIndex((prev) => (prev - 1 + testimonials.length) % testimonials.length);
-  };
 
   const getVisibleCards = () => {
     const cards = [];
