@@ -7,28 +7,24 @@ export default function Services() {
       icon: '/images/web.jpg',
       title: 'Web Development',
       description: 'I build fast, responsive websites and web applications using modern technologies like React, JavaScript, and Tailwind CSS. From simple landing pages to complex web platforms, I deliver solutions that are both functional and mobile-friendly.',
-      color: '#4D9DE0',
       bgColor: '#E3F0FA'
     },
     {
       icon: '/images/app.jpg',
       title: 'Mobile App Development',
       description: 'I create native Android applications using Java and Firebase. My apps are built with clean user interfaces, smooth performance, and practical features that solve real problems for users.',
-      color: '#FF6B6B',
       bgColor: '#FFE8E8'
     },
     {
       icon: '/images/IT.jpg',
       title: 'IT Systems & Support',
       description: 'I design and implement practical IT systems, dashboards, and infrastructure that keep organizations running smoothly. From database planning to system architecture, I deliver reliable and scalable solutions.',
-      color: '#FFB84D',
       bgColor: '#FFF3E0'
     },
     {
       icon: '/images/Control-Statements-in-Python.jpg',
       title: 'Training & Mentorship',
       description: 'I teach practical digital skills through clear, hands-on sessions in programming, web development, data, and everyday technology.',
-      color: '#8B6FD8',
       bgColor: '#F0EBFF'
     }
   ];
@@ -65,7 +61,7 @@ export default function Services() {
   ];
 
   return (
-    <div className="py-12 sm:py-16 md:py-20 px-4 sm:px-6 bg-white" id="services">
+    <div className="py-12 sm:py-16 md:py-20 px-4 sm:px-6 bg-white scroll-mt-20 min-[821px]:scroll-mt-0" id="services">
       <div className="max-w-7xl mx-auto">
         <div className="flex flex-wrap items-center justify-between gap-3 mb-8 sm:mb-10 md:mb-16">
           <div>
@@ -88,42 +84,48 @@ export default function Services() {
           </Link>
         </div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
-          {services.map((service, index) => (
-            <div 
-              className="motion-push bg-[#F8F9F4] p-6 sm:p-8 rounded-2xl hover:shadow-lg transition group" 
-              key={index}
+        <ul
+          aria-label="Services offered"
+          className="grid gap-4 sm:auto-rows-fr sm:grid-cols-2 sm:gap-5 lg:grid-cols-4 xl:gap-6"
+        >
+          {services.map((service) => (
+            <li
+              key={service.title}
+              className="flex min-w-0 flex-col items-center rounded-2xl border border-[#E5E3DA] bg-[#F8F9F4] px-5 py-6 text-center hover:border-[#1F3B2C]/30 motion-safe:transition-colors sm:px-6 sm:py-7"
             >
-              {/* Circular Icon Container - No Border */}
-              <div 
-                className="w-20 h-20 sm:w-24 sm:h-24 md:w-28 md:h-28 rounded-full flex items-center justify-center mb-4 sm:mb-6 group-hover:scale-110 transition mx-auto shadow-lg"
+              <div
+                className="mb-4 flex h-16 w-16 items-center justify-center rounded-full sm:mb-5 sm:h-[4.5rem] sm:w-[4.5rem]"
                 style={{ backgroundColor: service.bgColor }}
               >
-                <img 
-                  src={service.icon} 
-                  alt={service.title}
-                  className="w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 object-cover rounded-full"
+                <img
+                  src={service.icon}
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                  className="h-11 w-11 rounded-full object-cover sm:h-12 sm:w-12"
                 />
               </div>
 
-              <h4 className="text-base sm:text-lg font-semibold text-[#1E1E1E] mb-2 sm:mb-3 text-center">{service.title}</h4>
+              <h3 className="mb-2.5 text-base font-bold leading-snug tracking-tight text-[#1E1E1E] lg:max-xl:min-h-[2.75rem] min-[1400px]:text-lg">
+                {service.title}
+              </h3>
+              <p className="max-w-sm text-sm leading-relaxed text-gray-600">{service.description}</p>
 
-              <p className="text-[#9B9B92] text-[0.7rem] sm:text-sm leading-relaxed mb-4 sm:mb-6 text-center">{service.description}</p>
-
-              <div className="text-center">
-                <a 
-                  href="#contact" 
-                  className="inline-flex items-center gap-2 text-[#1F3B2C] font-semibold text-[0.7rem] sm:text-sm hover:gap-3 transition"
+              <div className="mt-auto pt-4">
+                <Link
+                  to="/#contact"
+                  aria-label={'Learn more about ' + service.title}
+                  className="group inline-flex min-h-[44px] items-center gap-2 rounded px-2 text-sm font-semibold text-[#1F3B2C] hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
                 >
-                  Learn more 
-                  <svg className="w-3 h-3 sm:w-4 sm:h-4 text-[#EFA83C]" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
+                  Learn more
+                  <svg aria-hidden="true" className="h-4 w-4 text-[#EFA83C] motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
                     <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14M12 5l7 7-7 7" />
                   </svg>
-                </a>
+                </Link>
               </div>
-            </div>
+            </li>
           ))}
-        </div>
+        </ul>
 
         <div className="mt-16 sm:mt-20">
           <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
