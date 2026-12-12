@@ -26,7 +26,20 @@ export default function Hero() {
 
         <div className="portfolio-hero__composition">
           <figure className="portfolio-hero__portrait">
-            <div className="portfolio-hero__halo" aria-hidden="true" />
+            <svg className="portfolio-hero__arcs" viewBox="0 0 300 300" aria-hidden="true" focusable="false">
+              <path
+                className="portfolio-hero__arc portfolio-hero__arc--left"
+                d="M138 14 A137 137 0 0 0 138 286"
+                pathLength="100"
+                vectorEffect="non-scaling-stroke"
+              />
+              <path
+                className="portfolio-hero__arc portfolio-hero__arc--right"
+                d="M162 14 A137 137 0 0 1 162 286"
+                pathLength="100"
+                vectorEffect="non-scaling-stroke"
+              />
+            </svg>
             <img
               src={portrait}
               alt="Ssenkubuge Abbey"

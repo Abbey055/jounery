@@ -1,3 +1,9 @@
+.site-shell > main:has(> .home-page),
+.site-shell > main > .home-page {
+  opacity: 1;
+  transform: none;
+  animation: none;
+}
 .portfolio-hero {
   --hero-ink: #111;
   --hero-muted: #525252;
@@ -98,38 +104,25 @@ body[data-theme='dark'] .portfolio-hero {
   object-fit: contain;
 }
 
-.portfolio-hero__halo {
+.portfolio-hero__arcs {
   position: absolute;
   inset: 0;
   z-index: -1;
-  width: min(82%, calc(var(--portrait-height) * .82));
+  width: min(90%, calc(var(--portrait-height) * .91));
   height: auto;
   aspect-ratio: 1;
   margin: auto;
-  border-radius: 50%;
-  background: var(--hero-cream);
+  pointer-events: none;
 }
 
-.portfolio-hero__halo::before,
-.portfolio-hero__halo::after {
-  content: '';
-  position: absolute;
-  inset: -.55rem;
-  border: 1px solid transparent;
-  border-top-color: var(--hero-gold);
-  border-left-color: var(--hero-gold);
-  border-radius: 50%;
-  transform: rotate(-24deg);
+.portfolio-hero__arc {
+  fill: none;
+  stroke-width: 2px;
+  stroke-linecap: round;
 }
 
-.portfolio-hero__halo::after {
-  inset: -1.05rem;
-  border-color: transparent;
-  border-right-color: var(--hero-gold);
-  border-bottom-color: var(--hero-gold);
-  opacity: .55;
-  transform: rotate(-24deg);
-}
+.portfolio-hero__arc--left { stroke: #16a34a; }
+.portfolio-hero__arc--right { stroke: #f59e0b; }
 
 .portfolio-hero__about {
   grid-area: about;
@@ -296,19 +289,18 @@ body[data-theme='dark'] .portfolio-hero {
 
 @media (prefers-reduced-motion: no-preference) {
   .portfolio-hero__heading { animation: push-up .65s var(--ease-out) both; }
-  .portfolio-hero__portrait img { animation: hero-portrait-in .8s var(--ease-out) .12s both; }
-  .portfolio-hero__halo::before,
-  .portfolio-hero__halo::after { animation: hero-arc-in 1s var(--ease-out) .22s both; }
+  .portfolio-hero__arc {
+    stroke-dasharray: 78 22;
+    animation: hero-arc-flow 5s linear infinite;
+  }
+
+  .portfolio-hero__arc--right { animation-direction: reverse; }
   .portfolio-hero__availability span { animation: hero-dot-pulse 2.4s ease-in-out 2; }
   .portfolio-hero__scroll svg { animation: hero-arrow-nudge 2s ease-in-out 2; }
 }
 
-@keyframes hero-portrait-in {
-  from { opacity: 0; transform: scale(.98); }
-}
-
-@keyframes hero-arc-in {
-  from { opacity: 0; transform: rotate(-49deg); }
+@keyframes hero-arc-flow {
+  to { stroke-dashoffset: -100; }
 }
 
 @keyframes hero-dot-pulse {
