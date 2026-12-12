@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import './Contact.css';
 import Icon from './Icon';
+import WhatsAppButton from './WhatsAppButton';
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -142,17 +143,7 @@ export default function Contact() {
             </div>
 
             <div className="contact-social">
-              <a
-                href="#site-whatsapp-chat"
-                onClick={(event) => {
-                  event.preventDefault();
-                  document.querySelector('.whatsapp-button')?.click();
-                }}
-                aria-label="Chat with Abbey on WhatsApp"
-                className="whatsapp-social-link"
-              >
-                <i className="fa-brands fa-whatsapp"></i>
-              </a>
+              <WhatsAppButton className="whatsapp-social-link" />
               <a href="https://github.com/Abbey055?tab=overview&from=2026-08-01&to=2026-08-31" target="_blank" rel="noopener noreferrer">
                 <i className="fa-brands fa-github"></i>
               </a>
