@@ -69,7 +69,10 @@ export default function Header() {
       {isHome ? (
         <header className={'main-header main-header--editorial' + menuClass}>
           <div className="editorial-header__inner">
-            <Link to="/#home" className="editorial-header__name" onClick={closeMenu}>Ssenkubuge Abbey</Link>
+            <Link to="/#home" className="editorial-header__name" onClick={closeMenu}>
+              <img className="editorial-header__portrait" src={headerPortrait} alt="" width="300" height="300" />
+              Ssenkubuge Abbey
+            </Link>
             {themeSwitch}
             {menuButton}
           </div>

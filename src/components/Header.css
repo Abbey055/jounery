@@ -117,6 +117,7 @@ body[data-theme='dark'] .main-header--editorial {
   min-height: 44px;
   align-items: center;
   margin-right: auto;
+  gap: clamp(.45rem, 2vw, .7rem);
   color: inherit;
   font-size: clamp(.75rem, 2.5vw, .95rem);
   font-weight: 800;
@@ -126,6 +127,15 @@ body[data-theme='dark'] .main-header--editorial {
 }
 
 .editorial-header__name:hover { transform: none; }
+
+.editorial-header__portrait {
+  width: clamp(2.125rem, 6vw, 2.5rem);
+  height: auto;
+  aspect-ratio: 1;
+  flex-shrink: 0;
+  border-radius: 50%;
+  object-fit: cover;
+}
 
 .editorial-header__inner .menu-toggle,
 .editorial-header__inner .theme-toggle {
