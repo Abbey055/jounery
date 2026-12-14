@@ -80,13 +80,17 @@ body[data-theme='dark'] .portfolio-hero {
   grid-area: 1 / 1;
   visibility: hidden;
   padding: .06em .1em .16em;
-  color: var(--hero-gold);
+  color: var(--specialty-light);
   font-family: 'Playfair Display', Georgia, serif;
   font-weight: 600;
   letter-spacing: -.052em;
   line-height: 1.08;
   overflow-wrap: anywhere;
   text-wrap: balance;
+}
+
+body[data-theme='dark'] .portfolio-hero__specialties em {
+  color: var(--specialty-dark);
 }
 
 .portfolio-hero__specialties em[data-active],

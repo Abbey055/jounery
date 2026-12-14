@@ -11,20 +11,20 @@ const workAreas = [
 ];
 
 const specialties = [
-  'Web Development',
-  'Mobile App Development',
-  'Artificial Intelligence',
-  'IT Support & Troubleshooting',
-  'Data Analytics',
-  'Graphics Design',
-  'Software Development',
-  'System Development',
-  'Database Management',
-  'Backend & API Development',
-  'Machine Learning',
-  'Natural Language Processing',
-  'Business Automation',
-  'Digital Technology Solutions',
+  { title: 'Web Development', light: '#92621C', dark: '#E6B765' },
+  { title: 'Mobile App Development', light: '#2A6283', dark: '#85B8D5' },
+  { title: 'Artificial Intelligence', light: '#694681', dark: '#BD9DD6' },
+  { title: 'IT Support & Troubleshooting', light: '#2D6A4F', dark: '#8DBFA1' },
+  { title: 'Data Analytics', light: '#94502E', dark: '#E0A47F' },
+  { title: 'Graphics Design', light: '#8E4062', dark: '#DDA2BC' },
+  { title: 'Software Development', light: '#484F8C', dark: '#A7ACE5' },
+  { title: 'System Development', light: '#25656A', dark: '#88C1C0' },
+  { title: 'Database Management', light: '#646B2C', dark: '#BCC682' },
+  { title: 'Backend & API Development', light: '#843D42', dark: '#D9999B' },
+  { title: 'Machine Learning', light: '#395D91', dark: '#9AAFE1' },
+  { title: 'Natural Language Processing', light: '#704C73', dark: '#C9A5CF' },
+  { title: 'Business Automation', light: '#865438', dark: '#D8AD8F' },
+  { title: 'Digital Technology Solutions', light: '#376555', dark: '#95C5B5' },
 ];
 
 const rotationInterval = 2500;
@@ -58,21 +58,22 @@ function HeroHeading() {
   return (
     <>
       <h1 id="hero-heading">
-        I specialize in<span className="sr-only"> {specialties[0]}</span>
+        I specialize in<span className="sr-only"> {specialties[0].title}</span>
         <span className="portfolio-hero__specialties" aria-hidden="true">
-          {specialties.map((specialty, index) => (
+          {specialties.map(({ title, light, dark }, index) => (
             <em
-              key={specialty}
+              key={title}
+              style={{ '--specialty-light': light, '--specialty-dark': dark }}
               data-active={index === activeIndex && !step ? '' : undefined}
               data-enter={index === activeIndex && step > 0 ? '' : undefined}
               data-exit={index === previousIndex ? '' : undefined}
             >
-              {specialty}
+              {title}
             </em>
           ))}
         </span>
       </h1>
-      <p className="sr-only">Other specialties include {specialties.slice(1).join(', ')}.</p>
+      <p className="sr-only">Other specialties include {specialties.slice(1).map(({ title }) => title).join(', ')}.</p>
     </>
   );
 }
