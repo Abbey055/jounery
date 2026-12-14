@@ -1,4 +1,5 @@
 import { ArrowDown, ArrowUpRight, ChartNoAxesColumnIncreasing, CodeXml, Cpu } from 'lucide-react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import portrait from '../assets/images/abbey-hero.webp';
 import './Hero.css';
@@ -9,6 +10,73 @@ const workAreas = [
   { title: 'Artificial Intelligence', Icon: Cpu },
 ];
 
+const specialties = [
+  'Web Development',
+  'Mobile App Development',
+  'Artificial Intelligence',
+  'IT Support & Troubleshooting',
+  'Data Analytics',
+  'Graphics Design',
+  'Software Development',
+  'System Development',
+  'Database Management',
+  'Backend & API Development',
+  'Machine Learning',
+  'Natural Language Processing',
+  'Business Automation',
+  'Digital Technology Solutions',
+];
+
+const rotationInterval = 2500;
+
+function HeroHeading() {
+  const [step, setStep] = useState(0);
+  const activeIndex = step % specialties.length;
+  const previousIndex = step > 0 ? (step - 1) % specialties.length : -1;
+
+  useEffect(() => {
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let timer;
+
+    function updateRotation() {
+      window.clearInterval(timer);
+      if (reducedMotion.matches) {
+        setStep(0);
+        return;
+      }
+      timer = window.setInterval(() => setStep((current) => current + 1), rotationInterval);
+    }
+
+    updateRotation();
+    reducedMotion.addEventListener('change', updateRotation);
+    return () => {
+      window.clearInterval(timer);
+      reducedMotion.removeEventListener('change', updateRotation);
+    };
+  }, []);
+
+  return (
+    <>
+      <h1 id="hero-heading">
+        I specialize in<span className="sr-only"> {specialties[0]}</span>
+        <span className="portfolio-hero__specialties" aria-hidden="true">
+          {specialties.map((specialty, index) => (
+            <em
+              key={specialty}
+              data-active={index === activeIndex && !step ? '' : undefined}
+              data-enter={index === activeIndex && step > 0 ? '' : undefined}
+              data-exit={index === previousIndex ? '' : undefined}
+            >
+              {specialty}
+            </em>
+          ))}
+        </span>
+      </h1>
+      <p className="sr-only">Other specialties include {specialties.slice(1).join(', ')}.</p>
+    </>
+  );
+}
+
 export default function Hero() {
   return (
     <section id="home" className="portfolio-hero" aria-labelledby="hero-heading">
@@ -18,10 +86,7 @@ export default function Hero() {
             <span aria-hidden="true" />
             Open to new opportunities
           </p>
-          <h1 id="hero-heading">
-            I turn ideas into
-            <em>digital experiences.</em>
-          </h1>
+          <HeroHeading />
         </header>
 
         <div className="portfolio-hero__composition">

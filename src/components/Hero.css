@@ -68,13 +68,30 @@ body[data-theme='dark'] .portfolio-hero {
   letter-spacing: -.052em;
 }
 
-.portfolio-hero__heading em {
-  display: block;
-  padding-bottom: .12em;
+.portfolio-hero__specialties {
+  display: grid;
+  align-items: center;
+  overflow: hidden;
+  font-size: clamp(1.65rem, 6.5vw, 4.5rem);
+}
+
+.portfolio-hero__specialties em {
+  /* Layer every service in the same grid cell so the tallest one sets the height. */
+  grid-area: 1 / 1;
+  visibility: hidden;
+  padding: .06em .1em .16em;
   color: var(--hero-gold);
   font-family: 'Playfair Display', Georgia, serif;
   font-weight: 600;
   letter-spacing: -.052em;
+  line-height: 1.08;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.portfolio-hero__specialties em[data-active],
+.portfolio-hero__specialties em[data-enter] {
+  visibility: visible;
 }
 
 .portfolio-hero__composition {
@@ -289,6 +306,13 @@ body[data-theme='dark'] .portfolio-hero {
 
 @media (prefers-reduced-motion: no-preference) {
   .portfolio-hero__heading { animation: push-up .65s var(--ease-out) both; }
+  .portfolio-hero__specialties em[data-enter] {
+    animation: hero-specialty-enter .45s var(--ease-out) both;
+  }
+  .portfolio-hero__specialties em[data-exit] {
+    visibility: visible;
+    animation: hero-specialty-exit .45s var(--ease-out) both;
+  }
   .portfolio-hero__arc {
     stroke-dasharray: 78 22;
     animation: hero-arc-flow 5s linear infinite;
@@ -297,6 +321,16 @@ body[data-theme='dark'] .portfolio-hero {
   .portfolio-hero__arc--right { animation-direction: reverse; }
   .portfolio-hero__availability span { animation: hero-dot-pulse 2.4s ease-in-out 2; }
   .portfolio-hero__scroll svg { animation: hero-arrow-nudge 2s ease-in-out 2; }
+}
+
+@keyframes hero-specialty-enter {
+  from { opacity: 0; transform: translateY(.65em); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes hero-specialty-exit {
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(-.65em); visibility: hidden; }
 }
 
 @keyframes hero-arc-flow {
