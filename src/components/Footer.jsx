@@ -60,7 +60,7 @@ export default function Footer() {
   };
 
   return (
-    <footer className="bg-white py-12 sm:py-16 px-4 sm:px-6">
+    <footer className="bg-white pt-12 sm:pt-16 px-4 sm:px-6">
       <div className="max-w-6xl mx-auto">
         {/* Top Section - Let's Connect */}
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-8 sm:mb-10 md:mb-14 gap-4 sm:gap-6">
@@ -179,7 +179,7 @@ export default function Footer() {
       </div>
 
       {/* Bottom Bar - Balanced and Centered */}
-      <div className="bg-[#1F3B2C] py-4 sm:py-5 px-4 sm:px-6 mt-4 sm:mt-6">
+      <div className="mt-4 bg-[#1F3B2C] py-4 pl-4 pr-20 sm:mt-6 sm:py-5 sm:pl-6 min-[1360px]:pr-6">
         <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-3 md:gap-4">
           {/* Copyright - Left */}
           <p className="text-gray-400 text-[0.6rem] sm:text-[0.65rem] md:text-[0.75rem] text-center md:text-left order-2 md:order-1">
