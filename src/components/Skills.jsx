@@ -50,8 +50,8 @@ export default function Skills() {
       <section className="scroll-mt-24 bg-white px-4 py-10 sm:px-6 sm:py-14" id="featured-skills" aria-label="Featured skills">
         <div className="mx-auto grid max-w-4xl gap-5 min-[700px]:grid-cols-2 md:gap-7">
           {additionalSkills.map((skill) => (
-            <Link key={skill.path} to={skill.path} aria-label={`Explore ${skill.title}`} className="group flex min-w-0 flex-col rounded-2xl border border-[#E5E3DA] bg-white p-3 hover:border-[#237552] hover:shadow-md sm:p-4">
-              <div className="aspect-video overflow-hidden rounded-xl bg-[#F4F3EE]">
+            <Link key={skill.path} to={skill.path} aria-label={`Explore ${skill.title}`} className="group flex min-w-0 flex-col border border-[#E5E3DA] bg-white p-3 hover:border-[#237552] hover:shadow-md sm:p-4">
+              <div className="aspect-video overflow-hidden bg-[#F4F3EE]">
                 <img src={skill.image} alt="" className="h-full w-full object-contain" loading="lazy" decoding="async" />
               </div>
               <div className="flex flex-1 flex-col px-2 pb-2 pt-5 sm:px-3 sm:pb-3">
