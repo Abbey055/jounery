@@ -4,14 +4,14 @@ import { toolGroups } from '../data/toolsData';
 import Icon from './Icon';
 
 const additionalSkills = [
-  { title: 'Data Analysis', path: '/skills/data-analysis', image: '/images/data-analysis.jpg', icon: 'fa-solid fa-chart-line', description: 'Turning raw information into clear insights, reports, and practical decisions.' },
-  { title: 'Virtual Assistant', path: '/skills/virtual-assistant', image: '/images/virtual-assistant.jpg', icon: 'fa-solid fa-headset', description: 'Helping people and teams stay organized, responsive, and focused on what matters.' }
+  { title: 'Data Analysis', path: '/skills/data-analysis', image: '/images/data-analysis.jpg', description: 'Turning raw information into clear insights, reports, and practical decisions.' },
+  { title: 'Virtual Assistant', path: '/skills/virtual-assistant', image: '/images/virtual-assistant.jpg', description: 'Helping people and teams stay organized, responsive, and focused on what matters.' }
 ];
 
 export default function Skills() {
   return (
-    <div className="py-12 sm:py-16 md:py-20 px-4 sm:px-6 bg-[#FAF9F4] scroll-mt-20 min-[821px]:scroll-mt-0" id="skills">
-      <div className="max-w-7xl mx-auto">
+    <div className="scroll-mt-20 min-[821px]:scroll-mt-0" id="skills">
+      <div className="bg-[#FAF9F4] px-4 py-12 sm:px-6 sm:py-16 md:py-20">
         <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-16">
           <span className="text-[#EFA83C] font-semibold text-[0.7rem] sm:text-sm">Languages &amp; Tools</span>
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#1E1E1E] font-serif italic mt-1 sm:mt-2">
@@ -45,24 +45,26 @@ export default function Skills() {
             </div>
           ))}
         </div>
+      </div>
 
-        <div className="grid md:grid-cols-2 gap-5 sm:gap-7 mt-12 sm:mt-16 max-w-5xl mx-auto">
+      <section className="scroll-mt-24 bg-white px-4 py-10 sm:px-6 sm:py-14" id="featured-skills" aria-label="Featured skills">
+        <div className="mx-auto grid max-w-4xl gap-5 min-[700px]:grid-cols-2 md:gap-7">
           {additionalSkills.map((skill) => (
-            <Link key={skill.path} to={skill.path} className="group flex flex-col sm:flex-row gap-5 items-center sm:items-stretch bg-white border border-[#E5E3DA] rounded-2xl p-5 sm:p-6 hover:-translate-y-1 hover:shadow-lg transition">
-              <div className="w-full sm:w-36 h-36 rounded-xl overflow-hidden bg-[#F4F3EE] flex-shrink-0 relative">
-                <img src={skill.image} alt="" className="w-full h-full object-cover" onError={(event) => { event.currentTarget.style.display = 'none'; }} />
-                <div className="absolute inset-0 flex items-center justify-center text-[#EFA83C]" aria-hidden="true"><i className={`${skill.icon} text-4xl`}></i></div>
+            <Link key={skill.path} to={skill.path} aria-label={`Explore ${skill.title}`} className="group flex min-w-0 flex-col rounded-2xl border border-[#E5E3DA] bg-white p-3 hover:border-[#237552] hover:shadow-md sm:p-4">
+              <div className="aspect-video overflow-hidden rounded-xl bg-[#F4F3EE]">
+                <img src={skill.image} alt="" className="h-full w-full object-contain" loading="lazy" decoding="async" />
               </div>
-              <div className="text-center sm:text-left flex flex-col justify-center">
-                <span className="text-[#EFA83C] text-xs font-semibold uppercase tracking-wider">Skill</span>
-                <h4 className="text-xl font-bold text-[#1F3B2C] mt-1 mb-2 group-hover:text-[#EFA83C] transition">{skill.title}</h4>
-                <p className="text-[#6B6B62] text-sm leading-relaxed">{skill.description}</p>
-                <span className="inline-flex items-center justify-center sm:justify-start gap-2 text-[#1F3B2C] font-semibold text-sm mt-4">Explore skill <span className="text-[#EFA83C]">→</span></span>
+              <div className="flex flex-1 flex-col px-2 pb-2 pt-5 sm:px-3 sm:pb-3">
+                <h3 className="mb-2 text-xl font-bold text-[#1F3B2C] sm:text-2xl">{skill.title}</h3>
+                <p className="mb-5 max-w-[32ch] text-sm leading-relaxed text-gray-600">{skill.description}</p>
+                <span className="mt-auto inline-flex items-center gap-2 self-start text-sm font-semibold text-[#1F3B2C] group-hover:underline">
+                  Explore skill <span className="text-[#EFA83C]" aria-hidden="true">→</span>
+                </span>
               </div>
             </Link>
           ))}
         </div>
-      </div>
+      </section>
     </div>
   );
 }
