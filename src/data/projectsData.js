@@ -280,6 +280,7 @@ export const projectsData = [
       steps: [
         {
           title: 'Upload and review a spreadsheet',
+          shortTitle: 'Review a spreadsheet',
           description: 'Upload a CSV, run the checks and review the summary before approving the dataset. In this demo, all 12 rows are ready to import.',
           image: '/images/case-studies/medaxis-review.webp',
           alt: 'MedAxis import review for a synthetic CSV showing 12 source rows ready for approval.',
@@ -288,6 +289,7 @@ export const projectsData = [
         },
         {
           title: 'Turn the approved rows into a chart',
+          shortTitle: 'Build a dashboard',
           description: 'Open the dataset in Analytics, count encounters by service area and save the chart to a dashboard for future reporting.',
           image: '/images/case-studies/medaxis-dashboard.webp',
           alt: 'MedAxis dashboard showing a bar chart of synthetic encounters grouped by service area.',

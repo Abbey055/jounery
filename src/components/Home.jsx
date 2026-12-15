@@ -12,6 +12,7 @@ import Availability from './Availability';
 import Videos from './Videos';
 import Achievements from './Achievements';
 import Hero from './Hero';
+import MedAxisFeature from './MedAxisFeature';
 
 export default function Home() {
   const tickerItems = ['App Design', 'Website Design', 'Dashboard', 'Wireframe', 'UI/UX Design', 'Mobile App', 'Prototype'];
@@ -37,6 +38,7 @@ export default function Home() {
         </div>
       </section>
 
+      <MedAxisFeature />
       <Achievements />
       <Services />
       <WorkProcess />

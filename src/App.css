@@ -124,7 +124,7 @@ body[data-theme='dark'] .education-work span { color: #fff !important; }
 body[data-theme='dark'] .education-work [class*='border-l'] { border-color: #555 !important; }
 
 /* All action buttons use the reference button language. Utility toggles are intentionally excluded. */
-button:not(.menu-toggle):not(.theme-toggle),
+button:not(.menu-toggle):not(.theme-toggle):where(:not(.medaxis-feature__step)),
 input[type='submit'] {
   position: relative !important;
   min-height: 56px !important;
@@ -136,14 +136,14 @@ input[type='submit'] {
   cursor: pointer;
   transition: transform 400ms var(--ease-fastout-slowin), background-color 600ms var(--ease-fastout-slowin), color 600ms var(--ease-fastout-slowin) !important;
 }
-button:not(.menu-toggle):not(.theme-toggle)::after,
+button:not(.menu-toggle):not(.theme-toggle):where(:not(.medaxis-feature__step))::after,
 input[type='submit']::after { content: ''; position: absolute; right: 0; bottom: 0; left: 0; height: 4px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform 400ms var(--ease-fastout-slowin); }
-button:not(.menu-toggle):not(.theme-toggle):hover,
+button:not(.menu-toggle):not(.theme-toggle):where(:not(.medaxis-feature__step)):hover,
 input[type='submit']:hover { background: #111 !important; transform: scale(1.05) !important; }
-button:not(.menu-toggle):not(.theme-toggle):hover::after,
+button:not(.menu-toggle):not(.theme-toggle):where(:not(.medaxis-feature__step)):hover::after,
 input[type='submit']:hover::after { transform: scaleX(1); }
-body[data-theme='dark'] button:not(.menu-toggle):not(.theme-toggle),
+body[data-theme='dark'] button:not(.menu-toggle):not(.theme-toggle):where(:not(.medaxis-feature__step)),
 body[data-theme='dark'] input[type='submit'] { background: #08d9eb !important; color: #111 !important; }
-body[data-theme='dark'] button:not(.menu-toggle):not(.theme-toggle):hover,
+body[data-theme='dark'] button:not(.menu-toggle):not(.theme-toggle):where(:not(.medaxis-feature__step)):hover,
 body[data-theme='dark'] input[type='submit']:hover { background: #20e4f3 !important; }
 button:disabled { opacity: .55; cursor: not-allowed; }
