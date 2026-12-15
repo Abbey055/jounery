@@ -57,7 +57,6 @@ body[data-theme='dark'] .medaxis-feature__panel {
 
 .medaxis-feature__panel h2 {
   margin: 0;
-  max-width: 14ch;
   color: var(--medaxis-text);
   font-size: clamp(1.95rem, 4.25vw, 3.95rem);
   font-weight: 700;
@@ -68,6 +67,7 @@ body[data-theme='dark'] .medaxis-feature__panel {
   display: block;
   color: var(--medaxis-gold);
   font-family: 'Playfair Display', Georgia, serif;
+  font-size: .86em;
   font-weight: 600;
 }
 

@@ -20,7 +20,7 @@ export default function MedAxisFeature() {
             <img src={project.image} alt="" width={32} height={32} loading="lazy" />
             MedAxis
           </p>
-          <h2 id="medaxis-heading">From spreadsheets to <em>clear reports.</em></h2>
+          <h2 id="medaxis-heading">From spreadsheets <em>to clear reports.</em></h2>
           <p className="medaxis-feature__summary">
             A workspace for healthcare teams to review spreadsheet data, build dashboards,
             and prepare reports from approved records.
