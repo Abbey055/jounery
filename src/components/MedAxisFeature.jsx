@@ -71,7 +71,6 @@ export default function MedAxisFeature() {
             </Link>
             <figcaption>
               <p aria-live="polite">{preview.description}</p>
-              <p className="medaxis-feature__demo-note">Screenshots use synthetic demo data.</p>
             </figcaption>
           </figure>
         </div>

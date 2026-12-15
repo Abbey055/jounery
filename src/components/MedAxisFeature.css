@@ -214,12 +214,6 @@ body[data-theme='dark'] .medaxis-feature__panel {
   color: var(--medaxis-muted);
 }
 
-.home-page .medaxis-feature .medaxis-feature__preview .medaxis-feature__demo-note {
-  margin-top: .25rem;
-  color: var(--medaxis-gold);
-  font-size: .7rem;
-}
-
 @media (min-width: 820px) {
   .medaxis-feature__panel {
     grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
