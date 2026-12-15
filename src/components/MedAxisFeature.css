@@ -5,18 +5,32 @@
 }
 
 .medaxis-feature__panel {
-  --medaxis-text: #f6f9f4;
-  --medaxis-muted: #c6d8cf;
-  --medaxis-gold: #efc77d;
+  --medaxis-text: #172e25;
+  --medaxis-muted: #52655c;
+  --medaxis-gold: #916024;
+  --medaxis-line: #c6d2ca;
+  --medaxis-action: #1f3b2c;
+  --medaxis-action-hover: #2f5541;
+  --medaxis-action-text: #fff;
+  --medaxis-frame: #f4f7f4;
 
   display: grid;
   align-items: center;
-  gap: clamp(1.9rem, 4vw, 4rem);
-  max-width: 76rem;
+  gap: clamp(1.9rem, 5vw, 4.5rem);
+  max-width: 68rem;
   margin-inline: auto;
-  padding: clamp(1.15rem, 4vw, 3.75rem);
-  background: radial-gradient(ellipse at 95% 2%, #24584e, transparent 72%), #142e26;
   color: var(--medaxis-text);
+}
+
+body[data-theme='dark'] .medaxis-feature__panel {
+  --medaxis-text: #f6f9f4;
+  --medaxis-muted: #c6d8cf;
+  --medaxis-gold: #efc77d;
+  --medaxis-line: #576b60;
+  --medaxis-action: #a9cbb5;
+  --medaxis-action-hover: #c4e1cd;
+  --medaxis-action-text: #142e26;
+  --medaxis-frame: #1c2c24;
 }
 
 .medaxis-feature__intro,
@@ -36,12 +50,14 @@
 
 .medaxis-feature__brand img {
   flex: none;
+  padding: .22rem;
+  background: #003b46;
   object-fit: contain;
 }
 
 .medaxis-feature__panel h2 {
   margin: 0;
-  max-width: 13ch;
+  max-width: 14ch;
   color: var(--medaxis-text);
   font-size: clamp(1.95rem, 4.25vw, 3.95rem);
   font-weight: 700;
@@ -83,18 +99,18 @@
 
 .home-page .medaxis-feature .medaxis-feature__primary {
   padding: .7rem .85rem;
-  background: var(--medaxis-gold);
-  color: #142e26;
+  background: var(--medaxis-action);
+  color: var(--medaxis-action-text);
 }
 
 .home-page .medaxis-feature .medaxis-feature__primary:hover {
-  background: #ffe0a2;
+  background: var(--medaxis-action-hover);
 }
 
 .medaxis-feature .medaxis-feature__secondary {
   color: var(--medaxis-text);
   text-decoration: underline;
-  text-decoration-color: #91b4a5;
+  text-decoration-color: var(--medaxis-gold);
   text-underline-offset: .23em;
 }
 
@@ -108,8 +124,8 @@
 .medaxis-feature__steps {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: .45rem;
-  margin-bottom: .65rem;
+  gap: .75rem;
+  margin-bottom: .8rem;
 }
 
 .medaxis-feature__step {
@@ -117,9 +133,9 @@
   align-items: center;
   gap: .42rem;
   min-height: 52px;
-  padding: .46rem .58rem;
-  border: 1px solid #86a89c;
-  color: var(--medaxis-text);
+  padding: .46rem .2rem;
+  border-bottom: 2px solid var(--medaxis-line);
+  color: var(--medaxis-muted);
   font-size: .76rem;
   font-weight: 700;
   line-height: 1.3;
@@ -128,13 +144,13 @@
 }
 
 .medaxis-feature__step:hover {
-  background: #315e52;
+  border-color: var(--medaxis-gold);
   transform: none;
 }
 
 .medaxis-feature__step[aria-pressed='true'] {
   border-color: var(--medaxis-gold);
-  background: #284b3f;
+  color: var(--medaxis-text);
 }
 
 .medaxis-feature .medaxis-feature__step span {
@@ -142,15 +158,15 @@
   flex: 0 0 1.25rem;
   aspect-ratio: 1;
   place-items: center;
-  border: 1px solid #86a89c;
-  color: var(--medaxis-text);
+  border: 1px solid var(--medaxis-line);
+  color: var(--medaxis-muted);
   font-size: .69rem;
 }
 
 .medaxis-feature .medaxis-feature__step[aria-pressed='true'] span {
-  border-color: var(--medaxis-gold);
-  background: var(--medaxis-gold);
-  color: #142e26;
+  border-color: var(--medaxis-action);
+  background: var(--medaxis-action);
+  color: var(--medaxis-action-text);
 }
 
 .medaxis-feature__preview {
@@ -162,8 +178,8 @@
   display: block;
   overflow: hidden;
   aspect-ratio: 1440 / 920;
-  border: 1px solid #86a89c;
-  background: #0c2520;
+  border: 1px solid var(--medaxis-line);
+  background: var(--medaxis-frame);
 }
 
 .medaxis-feature__screen img {
@@ -184,8 +200,8 @@
   width: 2.25rem;
   aspect-ratio: 1;
   place-items: center;
-  background: #142e26;
-  color: var(--medaxis-text);
+  background: var(--medaxis-action);
+  color: var(--medaxis-action-text);
 }
 
 .medaxis-feature__preview figcaption {
@@ -194,11 +210,11 @@
   line-height: 1.6;
 }
 
-.home-page .medaxis-feature__preview figcaption p {
+.home-page .medaxis-feature .medaxis-feature__preview figcaption p {
   color: var(--medaxis-muted);
 }
 
-.home-page .medaxis-feature__preview .medaxis-feature__demo-note {
+.home-page .medaxis-feature .medaxis-feature__preview .medaxis-feature__demo-note {
   margin-top: .25rem;
   color: var(--medaxis-gold);
   font-size: .7rem;
