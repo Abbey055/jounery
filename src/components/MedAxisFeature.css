@@ -50,9 +50,12 @@ body[data-theme='dark'] .medaxis-feature__panel {
 
 .medaxis-feature__brand img {
   flex: none;
-  padding: .22rem;
-  background: #003b46;
   object-fit: contain;
+  filter: brightness(.42);
+}
+
+body[data-theme='dark'] .medaxis-feature__brand img {
+  filter: none;
 }
 
 .medaxis-feature__panel h2 {
